@@ -1,0 +1,598 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Understanding Your Heart Report — Hang Thuy Bui</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;1,6..72,400&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#F2F6F6;
+    --surface:#FFFFFF;
+    --ink:#1B2A32;
+    --ink-soft:#54656F;
+    --ink-faint:#8597A0;
+    --teal:#0F7373;
+    --teal-deep:#0A5757;
+    --teal-tint:#E2F0EF;
+    --coral:#DD564A;
+    --coral-tint:#FBE6E3;
+    --amber:#C9871F;
+    --amber-strong:#B96B12;
+    --amber-tint:#FAEDD6;
+    --green:#2E8B6F;
+    --green-tint:#DFefe8;
+    --line:#D9E5E5;
+    --blue:#3E78B2;
+    --blue-tint:#E4EDF6;
+    --shadow:0 1px 2px rgba(16,60,60,.04),0 10px 30px rgba(16,60,60,.07);
+    --radius:18px;
+  }
+  *{box-sizing:border-box}
+  html,body{margin:0;padding:0}
+  body{
+    background:var(--bg);
+    color:var(--ink);
+    font-family:'Inter',system-ui,-apple-system,sans-serif;
+    font-size:16px;line-height:1.62;
+    -webkit-font-smoothing:antialiased;
+    padding-bottom:96px;
+  }
+  .topbar{
+    position:fixed;top:0;left:0;right:0;height:4px;background:var(--line);z-index:40;
+  }
+  .topbar > i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--teal),var(--teal-deep));transition:width .45s cubic-bezier(.2,.7,.2,1)}
+  .stage{max-width:760px;margin:0 auto;padding:30px 22px 10px}
+  .page{display:none;animation:fade .5s ease both}
+  .page.active{display:block}
+  @keyframes fade{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+
+  h1,h2,h3{font-family:'Newsreader',Georgia,serif;font-weight:500;line-height:1.15;color:var(--ink);letter-spacing:.1px}
+  h1{font-size:2.5rem;margin:.2em 0 .3em}
+  h2{font-size:1.92rem;margin:.1em 0 .55em}
+  h3{font-size:1.28rem;margin:1.3em 0 .35em}
+  p{margin:.55em 0}
+  .eyebrow{font-family:'Inter';font-weight:600;font-size:.72rem;letter-spacing:.16em;text-transform:uppercase;color:var(--teal-deep)}
+  .lede{font-family:'Newsreader';font-size:1.28rem;line-height:1.5;color:var(--ink-soft);font-weight:400}
+  .num{font-variant-numeric:tabular-nums}
+  strong{font-weight:600;color:var(--ink)}
+  a{color:var(--teal-deep)}
+
+  .card{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:22px 24px;box-shadow:var(--shadow);margin:18px 0}
+  .card.tight{padding:16px 18px}
+  .soft{background:var(--teal-tint);border:none}
+  .grid{display:grid;gap:14px}
+  @media(min-width:620px){.grid.two{grid-template-columns:1fr 1fr}.grid.three{grid-template-columns:1fr 1fr 1fr}}
+
+  .chip{display:inline-flex;align-items:center;gap:7px;font-weight:600;font-size:.8rem;padding:5px 11px;border-radius:999px;letter-spacing:.01em}
+  .chip::before{content:"";width:8px;height:8px;border-radius:50%}
+  .chip.good{background:var(--green-tint);color:#1f6a52}.chip.good::before{background:var(--green)}
+  .chip.mild{background:var(--amber-tint);color:var(--amber-strong)}.chip.mild::before{background:var(--amber)}
+  .chip.mod{background:var(--coral-tint);color:#b23a2f}.chip.mod::before{background:var(--coral)}
+  .chip.info{background:var(--blue-tint);color:#2f5c8a}.chip.info::before{background:var(--blue)}
+  .chip.neutral{background:#EEF3F3;color:var(--ink-soft)}.chip.neutral::before{background:var(--ink-faint)}
+
+  .term{border-left:3px solid var(--teal);background:#F6FAFA;border-radius:0 12px 12px 0;padding:12px 16px;margin:14px 0}
+  .term b{font-family:'Newsreader';font-size:1.06rem;font-weight:600;color:var(--teal-deep)}
+
+  .stat{display:flex;flex-direction:column;gap:2px;background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:14px 16px}
+  .stat .v{font-family:'Newsreader';font-size:2rem;font-weight:600;line-height:1}
+  .stat .l{font-size:.78rem;color:var(--ink-soft);letter-spacing:.02em}
+
+  /* range scale */
+  .scale{margin:16px 0 6px}
+  .scale .track{position:relative;height:14px;border-radius:8px;display:flex;overflow:visible}
+  .scale .track > span{height:100%}
+  .scale .track > span:first-child{border-radius:8px 0 0 8px}
+  .scale .track > span:last-child{border-radius:0 8px 8px 0}
+  .seg-g{background:#9DD3BE}.seg-a{background:#F0CE86}.seg-o{background:#E9A87E}.seg-r{background:#E68B82}
+  .scale .marker{position:absolute;top:-7px;width:3px;height:28px;background:var(--ink);border-radius:2px;transform:translateX(-50%)}
+  .scale .marker::after{content:attr(data-label);position:absolute;top:-22px;left:50%;transform:translateX(-50%);white-space:nowrap;font-size:.72rem;font-weight:700;color:var(--ink);background:var(--surface);padding:1px 6px;border:1px solid var(--line);border-radius:6px}
+  .scale .labels{display:flex;justify-content:space-between;font-size:.68rem;color:var(--ink-faint);margin-top:9px;letter-spacing:.02em}
+
+  ul.clean{list-style:none;padding:0;margin:.4em 0}
+  ul.clean li{position:relative;padding:6px 0 6px 26px}
+  ul.clean li::before{content:"";position:absolute;left:4px;top:13px;width:7px;height:7px;border-radius:50%;background:var(--teal)}
+  ul.q li::before{background:var(--coral)}
+
+  table.labs{width:100%;border-collapse:collapse;font-size:.92rem;margin:8px 0}
+  table.labs th,table.labs td{text-align:left;padding:10px 8px;border-bottom:1px solid var(--line)}
+  table.labs th{font-size:.72rem;text-transform:uppercase;letter-spacing:.08em;color:var(--ink-faint);font-weight:600}
+  table.labs td.val{font-variant-numeric:tabular-nums;font-weight:600;white-space:nowrap}
+
+  .note{font-size:.85rem;color:var(--ink-soft)}
+  .disclaimer{font-size:.78rem;color:var(--ink-faint);border-top:1px solid var(--line);margin-top:26px;padding-top:14px;line-height:1.5}
+
+  /* nav */
+  .nav{position:fixed;bottom:0;left:0;right:0;background:rgba(255,255,255,.86);backdrop-filter:blur(10px);border-top:1px solid var(--line);z-index:30}
+  .nav-inner{max-width:760px;margin:0 auto;padding:12px 20px;display:flex;align-items:center;justify-content:space-between;gap:14px}
+  .btn{font-family:'Inter';font-weight:600;font-size:.92rem;border:1px solid var(--line);background:var(--surface);color:var(--ink);padding:11px 18px;border-radius:12px;cursor:pointer;display:inline-flex;align-items:center;gap:8px;transition:.15s}
+  .btn:hover:not(:disabled){border-color:var(--teal);color:var(--teal-deep)}
+  .btn.primary{background:var(--teal-deep);color:#fff;border-color:var(--teal-deep)}
+  .btn.primary:hover:not(:disabled){background:var(--teal)}
+  .btn:disabled{opacity:.35;cursor:not-allowed}
+  .counter{font-size:.82rem;color:var(--ink-soft);font-variant-numeric:tabular-nums;text-align:center;min-width:90px}
+  .counter b{color:var(--ink);font-weight:700}
+
+  .heart-wrap{display:flex;justify-content:center;margin:8px 0}
+  .heart-wrap svg{width:100%;max-width:460px;height:auto}
+  .legend{display:flex;flex-wrap:wrap;gap:10px 18px;justify-content:center;font-size:.8rem;margin-top:4px}
+  .legend span{display:inline-flex;align-items:center;gap:7px}
+  .legend i{width:13px;height:13px;border-radius:4px;display:inline-block}
+
+  @media (max-width:560px){
+    h1{font-size:2rem}h2{font-size:1.55rem}.stage{padding:24px 16px 6px}.card{padding:18px}
+  }
+  @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<div class="topbar"><i id="bar"></i></div>
+
+<div class="stage">
+
+<!-- ============ PAGE 1 — COVER ============ -->
+<section class="page active">
+  <div class="eyebrow">A plain-language guide to a heart check-up</div>
+  <h1>Understanding Your Heart Report</h1>
+  <p class="lede">A walk-through of the cardiology visit from <strong>June 18, 2026</strong> — what each test looked at, what the numbers mean, and what the doctor recommended. Nothing here is urgent, and the patient feels well.</p>
+
+  <div class="card">
+    <div class="grid two">
+      <div>
+        <div class="note">Patient</div>
+        <div style="font-family:'Newsreader';font-size:1.3rem;font-weight:600">Hang Thuy Bui</div>
+        <div class="note">68 years old · Born June 18, 1958</div>
+      </div>
+      <div>
+        <div class="note">Seen by</div>
+        <div style="font-family:'Newsreader';font-size:1.3rem;font-weight:600">Dr. Alexander Whitaker</div>
+        <div class="note">Cardiology · Baylor Scott &amp; White, Fort Worth</div>
+      </div>
+    </div>
+    <div style="margin-top:14px;border-top:1px solid var(--line);padding-top:14px">
+      <span class="chip good">Feels completely well — no symptoms</span>
+      <span class="chip neutral">Reason for visit: a new heart murmur</span>
+    </div>
+  </div>
+
+  <h3>What we'll cover</h3>
+  <div class="grid two">
+    <div class="card tight"><strong>1 ·</strong> The big picture at a glance</div>
+    <div class="card tight"><strong>2 ·</strong> How the heart works &amp; what a murmur is</div>
+    <div class="card tight"><strong>3 ·</strong> The echocardiogram (valve findings)</div>
+    <div class="card tight"><strong>4 ·</strong> How strongly the heart is pumping</div>
+    <div class="card tight"><strong>5 ·</strong> The leaky valve, explained in depth</div>
+    <div class="card tight"><strong>6 ·</strong> The calcium scan of the arteries</div>
+    <div class="card tight"><strong>7 ·</strong> Cholesterol &amp; blood pressure</div>
+    <div class="card tight"><strong>8 ·</strong> The plan and questions to ask</div>
+  </div>
+
+  <p class="disclaimer">This guide explains an existing medical report in everyday language. It is for understanding only and is not new medical advice. The care team's instructions always come first — bring any questions to Dr. Whitaker or Dr. Teegala.</p>
+</section>
+
+<!-- ============ PAGE 2 — BIG PICTURE ============ -->
+<section class="page">
+  <div class="eyebrow">The big picture</div>
+  <h2>Three things were looked at — and the overall news is calm</h2>
+  <p class="lede">A murmur was heard, so the doctor checked the heart valves, the arteries, and the blood pressure. Here's where each one landed.</p>
+
+  <div class="card">
+    <h3 style="margin-top:.2em">❤️ The heart valves</h3>
+    <p>An ultrasound of the heart found three valves leaking slightly. Two are <strong>mild</strong>; one (the tricuspid) is <strong>moderate</strong>. The heart muscle itself is pumping normally.</p>
+    <span class="chip mild">Mostly mild</span> <span class="chip mod">One moderate</span> <span class="chip good">Pump function normal</span>
+  </div>
+
+  <div class="card">
+    <h3 style="margin-top:.2em">🩸 The arteries &amp; cholesterol</h3>
+    <p>A scan found a small amount of calcium build-up in the heart's arteries, and "bad" cholesterol is a bit high. Together these are a nudge to start a preventive medicine.</p>
+    <span class="chip mild">Early, mild build-up</span> <span class="chip mild">LDL slightly high</span>
+  </div>
+
+  <div class="card">
+    <h3 style="margin-top:.2em">🩺 The blood pressure</h3>
+    <p>Higher in the clinic than at home — a very common pattern called "white-coat" blood pressure. The home numbers are good.</p>
+    <span class="chip good">Normal at home</span> <span class="chip info">Just monitor</span>
+  </div>
+
+  <div class="card soft">
+    <p style="margin:0"><strong>The short version:</strong> nothing here needs a procedure or causes alarm. The plan is one new daily pill for cholesterol, a repeat blood test in 3 months, and a repeat heart ultrasound in a year to keep an eye on the valves.</p>
+  </div>
+</section>
+
+<!-- ============ PAGE 3 — HOW THE HEART WORKS ============ -->
+<section class="page">
+  <div class="eyebrow">First, the basics</div>
+  <h2>How the heart works, and what a "murmur" is</h2>
+  <p class="lede">The heart has four chambers and four one-way doors called valves. Blood should move forward and the doors should snap shut behind it.</p>
+
+  <div class="card">
+    <div class="heart-wrap" id="heart-basic"></div>
+    <div class="legend">
+      <span><i style="background:var(--blue)"></i> Oxygen-poor blood (returning to lungs)</span>
+      <span><i style="background:var(--coral)"></i> Oxygen-rich blood (going to body)</span>
+    </div>
+  </div>
+
+  <p>Blood arrives in the two top chambers (the <strong>atria</strong>), drops through a valve into the two bottom chambers (the <strong>ventricles</strong>), and then gets pumped out. Each of the four valves opens to let blood through, then closes tightly so blood can't slosh backward.</p>
+
+  <div class="term">
+    <b>Heart murmur</b><br>
+    An extra "whooshing" sound the doctor hears with a stethoscope, caused by blood moving in a slightly turbulent way. Many murmurs are completely harmless. Because this one was new, the doctor ordered an ultrasound to look closer — that's exactly what good practice looks like.
+  </div>
+
+  <div class="term">
+    <b>Regurgitation (a "leaky valve")</b><br>
+    When a valve doesn't close perfectly, a little blood slips backward through the gap. Doctors grade how much leaks on a scale: <strong>trace → mild → moderate → severe</strong>. A small leak is common and often causes no problems at all.
+  </div>
+</section>
+
+<!-- ============ PAGE 4 — ECHO FINDINGS ============ -->
+<section class="page">
+  <div class="eyebrow">The echocardiogram · May 29, 2026</div>
+  <h2>The ultrasound found three valves leaking a little</h2>
+  <p class="lede">An <strong>echocardiogram (TTE)</strong> is a painless ultrasound — a probe glides over the chest and films the valves moving in real time. Here is what each valve showed.</p>
+
+  <div class="card">
+    <div class="heart-wrap" id="heart-findings"></div>
+    <div class="legend">
+      <span><i style="background:var(--green)"></i> Normal</span>
+      <span><i style="background:var(--amber)"></i> Mild leak</span>
+      <span><i style="background:var(--coral)"></i> Moderate leak</span>
+    </div>
+  </div>
+
+  <div class="grid two">
+    <div class="card tight">
+      <span class="chip mild">Mild</span>
+      <h3 style="margin:.5em 0 .2em">Aortic valve</h3>
+      <p class="note" style="margin:0">The main outlet door from the heart to the body. A small backward leak — minor.</p>
+    </div>
+    <div class="card tight">
+      <span class="chip mild">Mild</span>
+      <h3 style="margin:.5em 0 .2em">Mitral valve</h3>
+      <p class="note" style="margin:0">The door on the left side between the upper and lower chamber. Also a small leak — minor.</p>
+    </div>
+    <div class="card tight" style="border-color:var(--coral)">
+      <span class="chip mod">Moderate</span>
+      <h3 style="margin:.5em 0 .2em">Tricuspid valve</h3>
+      <p class="note" style="margin:0">The door on the right side. This one leaks a bit more — the main thing being watched. We look at it closely in two pages.</p>
+    </div>
+    <div class="card tight">
+      <span class="chip good">Normal</span>
+      <h3 style="margin:.5em 0 .2em">Pulmonary valve</h3>
+      <p class="note" style="margin:0">The outlet toward the lungs. Not flagged — working normally.</p>
+    </div>
+  </div>
+
+  <div class="card soft">
+    <p style="margin:0"><strong>Also reassuring:</strong> the report noted <strong>no pericardial effusion</strong> — meaning no extra fluid had collected around the heart.</p>
+  </div>
+</section>
+
+<!-- ============ PAGE 5 — PUMP FUNCTION ============ -->
+<section class="page">
+  <div class="eyebrow">The good news in the numbers</div>
+  <h2>The heart muscle is pumping normally and strongly</h2>
+  <p class="lede">Beyond the valves, the same ultrasound measured how well the muscle squeezes. All three key measures came back healthy.</p>
+
+  <div class="card">
+    <h3 style="margin-top:.2em">Ejection Fraction (EF): 65–70%</h3>
+    <p>This is the headline pump number — the percent of blood squeezed out of the main chamber with each beat. A normal range is roughly 55–70%. Hers sits right at the top of normal.</p>
+    <div class="scale">
+      <div class="track">
+        <span class="seg-r" style="width:35%"></span>
+        <span class="seg-a" style="width:15%"></span>
+        <span class="seg-g" style="width:50%"></span>
+        <div class="marker" style="left:90%" data-label="67%"></div>
+      </div>
+      <div class="labels"><span>Reduced</span><span>Borderline</span><span>Normal (55–70%)</span></div>
+    </div>
+  </div>
+
+  <div class="grid two">
+    <div class="card tight">
+      <h3 style="margin:.1em 0 .2em">Global strain −20.9%</h3>
+      <p class="note" style="margin:0">A sensitive, early-warning measure of how well the muscle stretches and contracts. A number this strong (more negative is better) means there's no hidden, subtle weakness. <span class="chip good" style="margin-top:8px">Normal</span></p>
+    </div>
+    <div class="card tight">
+      <h3 style="margin:.1em 0 .2em">TAPSE 2.0 cm</h3>
+      <p class="note" style="margin:0">A check of the <em>right</em> side's pumping strength. Above ~1.7 cm is normal, so the right chamber is doing its job well despite the tricuspid leak. <span class="chip good" style="margin-top:8px">Normal</span></p>
+    </div>
+  </div>
+
+  <div class="term">
+    <b>EKG: normal rhythm with occasional early beats (PACs)</b><br>
+    The heart's electrical tracing showed a normal rhythm at 89 beats per minute, with some <strong>premature atrial contractions</strong> — occasional "extra" early beats from the top chambers. These are extremely common and usually harmless.
+  </div>
+</section>
+
+<!-- ============ PAGE 6 — TRICUSPID DEEP DIVE ============ -->
+<section class="page">
+  <div class="eyebrow">The one to watch</div>
+  <h2>The tricuspid valve — a closer look</h2>
+  <p class="lede">This is the valve graded "moderate," so the report measured exactly how much leaks. These numbers are how the cardiologist decides it's moderate (not mild, not severe).</p>
+
+  <div class="card">
+    <div class="scale" style="margin-top:28px">
+      <div class="track">
+        <span class="seg-g" style="width:30%"></span>
+        <span class="seg-a" style="width:25%"></span>
+        <span class="seg-o" style="width:25%"></span>
+        <span class="seg-r" style="width:20%"></span>
+        <div class="marker" style="left:62%" data-label="Moderate"></div>
+      </div>
+      <div class="labels"><span>Trace</span><span>Mild</span><span>Moderate</span><span>Severe</span></div>
+    </div>
+  </div>
+
+  <div class="grid two">
+    <div class="stat"><span class="v num">0.3<span style="font-size:1rem"> cm²</span></span><span class="l">Size of the leak opening (ERO)</span></div>
+    <div class="stat"><span class="v num">26<span style="font-size:1rem"> ml</span></span><span class="l">Blood flowing backward per beat</span></div>
+  </div>
+
+  <div class="term">
+    <b>What "ERO" and "regurgitant volume" mean</b><br>
+    Think of the leak as a small gap in a doorway. <strong>ERO</strong> measures how big that gap is (0.3 cm²), and the <strong>regurgitant volume</strong> measures how much blood slips back through it each beat (about 26 ml). Together these place the leak in the <strong>moderate</strong> range — more than a trickle, but well short of severe.
+  </div>
+
+  <div class="card">
+    <h3 style="margin-top:.2em">Pressure on the right side: 37 mmHg</h3>
+    <p>The report also estimated the pressure in the artery to the lungs at about 37 mmHg. Normal is roughly under 35, so this is only <strong>slightly</strong> above the line — a mild elevation worth keeping an eye on, not a red flag on its own.</p>
+    <span class="chip mild">Mildly elevated</span>
+  </div>
+
+  <div class="card soft">
+    <p style="margin:0">A moderate leak with a strong, normal-sized pumping chamber (remember TAPSE was normal) is typically <strong>watched, not treated</strong>. That's why the plan is simply to repeat the ultrasound in a year and compare.</p>
+  </div>
+</section>
+
+<!-- ============ PAGE 7 — CALCIUM SCORE ============ -->
+<section class="page">
+  <div class="eyebrow">The artery scan</div>
+  <h2>The calcium score: a peek inside the heart's arteries</h2>
+  <p class="lede">A quick CT scan looks for calcium in the coronary arteries. Calcium there is a sign of <strong>plaque</strong> — the build-up that, over many years, can narrow arteries. More calcium = more plaque.</p>
+
+  <div class="card">
+    <div style="text-align:center;margin:6px 0 2px">
+      <div style="font-family:'Newsreader';font-size:4rem;font-weight:600;line-height:1;color:var(--amber-strong)">52</div>
+      <div class="note">Agatston calcium score · <strong>60th percentile</strong> for her age &amp; sex</div>
+    </div>
+    <div class="scale" style="margin-top:26px">
+      <div class="track">
+        <span class="seg-g" style="width:25%"></span>
+        <span class="seg-a" style="width:25%"></span>
+        <span class="seg-o" style="width:25%"></span>
+        <span class="seg-r" style="width:25%"></span>
+        <div class="marker" style="left:13%" data-label="52"></div>
+      </div>
+      <div class="labels"><span>0 · none</span><span>1–99 · mild</span><span>100–399 · moderate</span><span>400+ · high</span></div>
+    </div>
+  </div>
+
+  <h3>What 52 means</h3>
+  <p>A score of 52 sits in the <strong>mild</strong> band — there is some early plaque, but a small amount. It is not zero (which would be ideal), but it's far from the moderate or high ranges.</p>
+
+  <div class="term">
+    <b>"60th percentile" in plain terms</b><br>
+    Out of 100 women the same age, roughly 60 would have <em>less</em> calcium than she does and 40 would have more. So she's a little above the middle of the pack — close to average, slightly on the higher side.
+  </div>
+
+  <p>The value of this scan is what it tells the doctor about prevention: because there's real (if mild) plaque present, treating cholesterol now is a sensible, evidence-based step to keep that plaque from growing.</p>
+
+  <p class="note"><strong>Don't confuse two "calciums":</strong> this <em>artery</em> calcium score is unrelated to the <em>blood</em> calcium level (9.3 mg/dL), which was perfectly normal.</p>
+</section>
+
+<!-- ============ PAGE 8 — CHOLESTEROL ============ -->
+<section class="page">
+  <div class="eyebrow">Cholesterol panel · May 2026</div>
+  <h2>Cholesterol: one number to lower, one that's actually protective</h2>
+  <p class="lede">"High cholesterol" sounds simple, but it's made of parts that pull in different directions. Here's the breakdown.</p>
+
+  <div class="grid two">
+    <div class="card tight">
+      <h3 style="margin:.1em 0 .1em">LDL <span class="chip mild" style="vertical-align:middle">High · 129</span></h3>
+      <p class="note" style="margin:.3em 0 0">The "bad" cholesterol that feeds plaque. Lower is better — given the artery calcium, the goal is to bring this down.</p>
+    </div>
+    <div class="card tight">
+      <h3 style="margin:.1em 0 .1em">HDL <span class="chip good" style="vertical-align:middle">High · 93</span></h3>
+      <p class="note" style="margin:.3em 0 0">The "good," protective cholesterol. Here, high is a <em>good</em> thing — a genuine plus in her favor.</p>
+    </div>
+    <div class="card tight">
+      <h3 style="margin:.1em 0 .1em">Triglycerides <span class="chip good" style="vertical-align:middle">Normal · 48</span></h3>
+      <p class="note" style="margin:.3em 0 0">Another type of blood fat. Low and healthy.</p>
+    </div>
+    <div class="card tight">
+      <h3 style="margin:.1em 0 .1em">Total <span class="chip mild" style="vertical-align:middle">High · 236</span></h3>
+      <p class="note" style="margin:.3em 0 0">The sum of the above. Looks high — but read the note below before worrying.</p>
+    </div>
+  </div>
+
+  <div class="card soft">
+    <p style="margin:0"><strong>Why the "high total" is less scary than it looks:</strong> total cholesterol is mostly LDL + HDL. A big chunk of her total is the <em>protective</em> HDL (93). So part of what's pushing the total up is actually the good kind. The number that really matters for plaque is the LDL.</p>
+  </div>
+
+  <h3>Two finer markers the doctor also checked</h3>
+  <div class="grid two">
+    <div class="card tight">
+      <strong>ApoB · 100</strong>
+      <p class="note" style="margin:.3em 0 0">Counts the actual number of harmful cholesterol particles — a refined version of LDL. Around 100 is borderline; the goal is to nudge it down.</p>
+    </div>
+    <div class="card tight">
+      <strong>Lipoprotein(a) · 27</strong>
+      <p class="note" style="margin:.3em 0 0">An inherited, genetic risk marker you're mostly born with. Hers is not markedly elevated — reassuring.</p>
+    </div>
+  </div>
+
+  <div class="term">
+    <b>The recommendation: rosuvastatin 10 mg, once daily</b><br>
+    A <strong>statin</strong> — a well-established, very common medicine that lowers LDL and helps stabilize existing plaque so it's less likely to grow or cause trouble. Started because of the combination of mild artery plaque + elevated LDL. A repeat cholesterol test in 3 months will check how well it's working.
+  </div>
+</section>
+
+<!-- ============ PAGE 9 — BP + OTHER LABS ============ -->
+<section class="page">
+  <div class="eyebrow">Blood pressure &amp; other labs</div>
+  <h2>Blood pressure, and a few other numbers to keep in view</h2>
+
+  <div class="card">
+    <h3 style="margin-top:.2em">"White-coat" blood pressure</h3>
+    <p>In the clinic her reading was 130/80, but her home readings run in the 120s. Being higher at the doctor's office than at home is a recognized pattern called <strong>white-coat hypertension</strong>. The plan is simply to keep monitoring at home — no change needed.</p>
+    <span class="chip good">Good at home</span> <span class="chip info">Monitor</span>
+  </div>
+
+  <h3>Other results worth a mention</h3>
+  <table class="labs">
+    <thead><tr><th>Test</th><th>Result</th><th>What it suggests</th></tr></thead>
+    <tbody>
+      <tr><td>Fasting glucose</td><td class="val">115–118 <span class="chip mild">High</span></td><td>In the "pre-diabetes" range. Worth watching diet and rechecking. (Her A1c, a 3-month sugar average, was normal at 5.4% — reassuring.)</td></tr>
+      <tr><td>Thyroid (TSH)</td><td class="val">5.7 <span class="chip mild">High</span></td><td>Mildly above range — a hint of a slightly underactive thyroid. Often rechecked; can also nudge cholesterol up.</td></tr>
+      <tr><td>Kidney function</td><td class="val">Normal <span class="chip good">OK</span></td><td>Creatinine and related values are normal.</td></tr>
+      <tr><td>Blood count</td><td class="val">Normal <span class="chip good">OK</span></td><td>Red cells, white cells, and platelets all in range.</td></tr>
+      <tr><td>Blood calcium</td><td class="val">9.3 <span class="chip good">Normal</span></td><td>Normal — and, again, separate from the artery calcium score.</td></tr>
+    </tbody>
+  </table>
+
+  <div class="card soft">
+    <p style="margin:0"><strong>Background conditions</strong> (managed by other doctors): chronic hepatitis B — well controlled on Vemlidy, with the virus now undetectable and liver scarring improving — plus a stable pancreatic cyst being followed. These aren't heart issues, but they're part of the full picture.</p>
+  </div>
+</section>
+
+<!-- ============ PAGE 10 — PLAN ============ -->
+<section class="page">
+  <div class="eyebrow">What happens next</div>
+  <h2>The plan, and questions worth asking</h2>
+  <p class="lede">Nothing urgent — a few small steps and some scheduled follow-ups to keep everything on track.</p>
+
+  <div class="card">
+    <h3 style="margin-top:.2em">The plan from this visit</h3>
+    <ul class="clean">
+      <li><strong>Start rosuvastatin 10 mg</strong> once daily (for cholesterol &amp; plaque).</li>
+      <li><strong>Repeat the cholesterol panel in 3 months</strong> to see how the statin is working.</li>
+      <li><strong>Repeat the heart ultrasound (echo) in 1 year</strong> to recheck the valves, especially the tricuspid.</li>
+      <li><strong>Follow up with cardiology in 3 months.</strong></li>
+      <li><strong>Keep checking blood pressure at home;</strong> continue Vemlidy for hepatitis B, with a liver scan in about a year.</li>
+    </ul>
+  </div>
+
+  <div class="card">
+    <h3 style="margin-top:.2em">Good questions for the next appointment</h3>
+    <ul class="clean q">
+      <li>Given the artery calcium, what LDL or ApoB number are we aiming for?</li>
+      <li>Does the moderate tricuspid leak need anything now, or just yearly watching? What would change that?</li>
+      <li>Is the slightly high lung-artery pressure (37) something to track over time?</li>
+      <li>Should the borderline glucose (pre-diabetes range) be evaluated further?</li>
+      <li>Should the high thyroid number (TSH 5.7) be rechecked — and could it be affecting cholesterol?</li>
+      <li>Are there any symptoms that should prompt an earlier visit?</li>
+    </ul>
+  </div>
+
+  <div class="card soft">
+    <p style="margin:0"><strong>The bottom line:</strong> a well-managed check-up. The heart pumps normally, the valve leaks are mostly mild with one moderate one simply being monitored, and the cholesterol and artery findings are being handled early — exactly when prevention works best.</p>
+  </div>
+
+  <p class="disclaimer">This guide summarizes and explains the After-Visit Summary dated June 18, 2026. It is an educational translation of that document, not independent medical advice or a diagnosis. For anything that matters, rely on Dr. Whitaker and Dr. Teegala.</p>
+</section>
+
+</div>
+
+<!-- NAV -->
+<nav class="nav">
+  <div class="nav-inner">
+    <button class="btn" id="prev">← Back</button>
+    <div class="counter">Page <b id="cur">1</b> of <span id="tot">10</span></div>
+    <button class="btn primary" id="next">Next →</button>
+  </div>
+</nav>
+
+<script>
+  const pages=[...document.querySelectorAll('.page')];
+  const prev=document.getElementById('prev'),next=document.getElementById('next');
+  const cur=document.getElementById('cur'),bar=document.getElementById('bar');
+  document.getElementById('tot').textContent=pages.length;
+  let i=0;
+  function show(n){
+    i=Math.max(0,Math.min(pages.length-1,n));
+    pages.forEach((p,k)=>p.classList.toggle('active',k===i));
+    cur.textContent=i+1;
+    prev.disabled=i===0; 
+    next.textContent = i===pages.length-1 ? 'Done' : 'Next →';
+    bar.style.width=((i+1)/pages.length*100)+'%';
+    window.scrollTo({top:0,behavior:'smooth'});
+  }
+  prev.onclick=()=>show(i-1);
+  next.onclick=()=>{ if(i<pages.length-1) show(i+1); };
+  document.addEventListener('keydown',e=>{
+    if(e.key==='ArrowRight') show(i+1);
+    if(e.key==='ArrowLeft') show(i-1);
+  });
+
+  // ---- Heart diagram (schematic, reusable) ----
+  function heartSVG(mode){
+    // mode: 'flow' or 'findings'
+    const C={blue:'#3E78B2',blueL:'#CFE0F0',red:'#DD564A',redL:'#F7D6D2,',ink:'#1B2A32',line:'#9FB3BC'};
+    const valveColor={normal:'#2E8B6F',mild:'#C9871F',mod:'#DD564A'};
+    // findings: aortic mild, mitral mild, tricuspid moderate, pulmonary normal
+    const f = mode==='findings';
+    const vc = name => f ? ({aortic:valveColor.mild,mitral:valveColor.mild,tricuspid:valveColor.mod,pulmonary:valveColor.normal}[name]) : '#7FA9C9';
+    return `
+<svg viewBox="0 0 520 470" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Schematic of the four heart chambers and valves">
+  <defs>
+    <marker id="ah" markerWidth="9" markerHeight="9" refX="6" refY="3" orient="auto">
+      <path d="M0,0 L6,3 L0,6 Z" fill="${C.ink}"/>
+    </marker>
+    <marker id="ahb" markerWidth="9" markerHeight="9" refX="6" refY="3" orient="auto">
+      <path d="M0,0 L6,3 L0,6 Z" fill="#DD564A"/>
+    </marker>
+  </defs>
+
+  <!-- great vessels -->
+  <path d="M250,120 C250,55 130,55 130,120 L130,150" fill="none" stroke="#9FB3BC" stroke-width="22" stroke-linecap="round" opacity=".5"/>
+  <path d="M300,150 C300,70 360,70 360,120" fill="none" stroke="#9FB3BC" stroke-width="20" stroke-linecap="round" opacity=".5"/>
+  <text x="120" y="44" font-size="12" fill="#54656F" font-family="Inter">To body (aorta)</text>
+  <text x="330" y="60" font-size="12" fill="#54656F" font-family="Inter">To lungs</text>
+
+  <!-- RIGHT heart (viewer left, blue) -->
+  <rect x="70" y="150" width="170" height="100" rx="26" fill="${C.blueL}" stroke="#9FB3BC"/>
+  <rect x="60" y="270" width="185" height="150" rx="30" fill="${C.blueL}" stroke="#9FB3BC"/>
+  <text x="155" y="205" text-anchor="middle" font-size="13" fill="#2f5c8a" font-family="Inter" font-weight="600">Right atrium</text>
+  <text x="152" y="350" text-anchor="middle" font-size="13" fill="#2f5c8a" font-family="Inter" font-weight="600">Right ventricle</text>
+
+  <!-- LEFT heart (viewer right, red) -->
+  <rect x="280" y="150" width="170" height="100" rx="26" fill="#F7D6D2" stroke="#9FB3BC"/>
+  <rect x="275" y="270" width="190" height="160" rx="30" fill="#F7D6D2" stroke="#9FB3BC"/>
+  <text x="365" y="205" text-anchor="middle" font-size="13" fill="#b23a2f" font-family="Inter" font-weight="600">Left atrium</text>
+  <text x="370" y="355" text-anchor="middle" font-size="13" fill="#b23a2f" font-family="Inter" font-weight="600">Left ventricle</text>
+
+  <!-- valves (colored bars) -->
+  <rect x="95" y="256" width="120" height="9" rx="4.5" fill="${vc('tricuspid')}"/>
+  <rect x="300" y="256" width="120" height="9" rx="4.5" fill="${vc('mitral')}"/>
+  <rect x="146" y="140" width="14" height="9" rx="4.5" fill="${vc('pulmonary')}"/>
+  <rect x="356" y="140" width="14" height="9" rx="4.5" fill="${vc('aortic')}"/>
+
+  <!-- valve labels -->
+  <text x="155" y="248" text-anchor="middle" font-size="11.5" fill="${C.ink}" font-family="Inter" font-weight="600">Tricuspid${f?' ●':''}</text>
+  <text x="360" y="248" text-anchor="middle" font-size="11.5" fill="${C.ink}" font-family="Inter" font-weight="600">Mitral${f?' ●':''}</text>
+  <text x="150" y="135" text-anchor="middle" font-size="11" fill="#54656F" font-family="Inter">Pulmonary</text>
+  <text x="372" y="135" text-anchor="middle" font-size="11" fill="#54656F" font-family="Inter">Aortic${f?' ●':''}</text>
+
+  ${ mode==='flow' ? `
+  <!-- forward flow arrows -->
+  <path d="M155,225 L155,270" stroke="${C.ink}" stroke-width="2.4" marker-end="url(#ah)" fill="none"/>
+  <path d="M360,225 L360,270" stroke="${C.ink}" stroke-width="2.4" marker-end="url(#ah)" fill="none"/>
+  ` : `
+  <!-- backflow arrows on leaky valves -->
+  <path d="M150,272 C140,266 140,254 150,248" stroke="#DD564A" stroke-width="2.4" marker-end="url(#ahb)" fill="none"/>
+  <path d="M362,272 C352,266 352,254 362,248" stroke="#C9871F" stroke-width="2.2" marker-end="url(#ah)" fill="none"/>
+  ` }
+</svg>`;
+  }
+  document.getElementById('heart-basic').innerHTML=heartSVG('flow');
+  document.getElementById('heart-findings').innerHTML=heartSVG('findings');
+
+  show(0);
+</script>
+</body>
+</html>
